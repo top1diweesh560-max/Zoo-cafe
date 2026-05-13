@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoo Cafe — Chennai's Wildest Brew</title>
+<meta name="description" content="Zoo Cafe Chennai — A wild café experience with exotic flavors, jungle ambience, and Chennai's finest brews. Visit us at Anna Nagar, Chennai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EFE0;
+    --dark: #1A1208;
+    --olive: #4A5240;
+    --amber: #C9882A;
+    --rust: #8B3A2A;
+    --sand: #D4C5A0;
+    --light-green: #6B7A5C;
+    --white: #FDFAF4;
+    --text-muted: #7A6E5A;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  #cursor {
+    position: fixed; width: 12px; height: 12px;
+    background: var(--amber); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: width .2s, height .2s, background .2s;
+    mix-blend-mode: multiply;
+  }
+  #cursor-ring {
+    position: fixed; width: 40px; height: 40px;
+    border: 1.5px solid var(--amber); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform .12s ease, width .3s, height .3s, opacity .3s;
+    opacity: .6;
+  }
+  body:hover #cursor { opacity:1; }
+  .cursor-hover #cursor { width: 48px; height: 48px; background: rgba(201,136,42,.2); }
+  .cursor-hover #cursor-ring { width: 64px; height: 64px; opacity: 0; }
+
+  /* ── PRELOADER ── */
+  #preloader {
+    position: fixed; inset: 0; background: var(--dark);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9990; transition: opacity .8s, visibility .8s;
+  }
+  #preloader.gone { opacity: 0; visibility: hidden; }
+  .pre-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem,8vw,7rem); color: var(--cream);
+    letter-spacing: -.02em; animation: preScale 1.6s ease forwards;
+  }
+  @keyframes preScale {
+    0%{opacity:0;transform:scale(.7)} 60%{opacity:1;transform:scale(1.05)} 100%{opacity:1;transform:scale(1)}
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 4rem; transition: background .4s, backdrop-filter .4s;
+  }
+  nav.scrolled { background: rgba(245,239,224,.92); backdrop-filter: blur(12px); }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem; font-weight: 600; color: var(--dark); text-decoration: none;
+    letter-spacing: -.01em; display: flex; align-items: center; gap: .5rem;
+  }
+  .nav-logo span { color: var(--amber); }
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    font-size: .85rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--dark); text-decoration: none; position: relative; font-weight: 500;
+    transition: color .3s;
+  }
+  .nav-links a::after {
+    content:''; position:absolute; bottom:-3px; left:0; width:0; height:1px;
+    background:var(--amber); transition: width .3s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+  .nav-links a:hover::after { width:100%; }
+  .nav-cta {
+    background: var(--dark); color: var(--cream); padding: .65rem 1.6rem;
+    border: none; font-family: 'DM Sans', sans-serif; font-size: .82rem;
+    letter-spacing: .06em; text-transform: uppercase; cursor: none;
+    text-decoration: none; transition: background .3s, color .3s;
+  }
+  .nav-cta:hover { background: var(--amber); color: var(--dark); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 0 4rem; gap: 4rem; padding-top: 6rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-circle {
+    position: absolute; right: -10%; top: 50%; transform: translateY(-50%);
+    width: 55vw; height: 55vw; border-radius: 50%;
+    background: radial-gradient(circle, #D4C5A0 0%, transparent 70%);
+    opacity: .4; pointer-events: none;
+  }
+  .hero-since {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 1.2rem;
+    animation: fadeUp .8s .2s both;
+  }
+  .hero-since::before { content:''; width:2rem; height:1px; background:var(--amber); }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5.5vw, 6rem); font-weight: 300; line-height: 1.05;
+    letter-spacing: -.02em; margin-bottom: 1.4rem;
+    animation: fadeUp .9s .35s both;
+  }
+  .hero-title em { font-style: italic; color: var(--amber); }
+  .hero-desc {
+    font-size: 1rem; color: var(--text-muted); line-height: 1.75;
+    max-width: 420px; margin-bottom: 2.4rem;
+    animation: fadeUp 1s .5s both;
+  }
+  .hero-btns { display: flex; gap: 1rem; animation: fadeUp 1s .65s both; }
+  .btn-primary {
+    background: var(--dark); color: var(--cream); padding: .9rem 2.2rem;
+    text-decoration: none; font-size: .82rem; letter-spacing: .08em;
+    text-transform: uppercase; transition: background .3s, color .3s;
+  }
+  .btn-primary:hover { background: var(--amber); color: var(--dark); }
+  .btn-outline {
+    border: 1px solid var(--dark); color: var(--dark); padding: .9rem 2.2rem;
+    text-decoration: none; font-size: .82rem; letter-spacing: .08em;
+    text-transform: uppercase; transition: background .3s, color .3s;
+  }
+  .btn-outline:hover { background: var(--dark); color: var(--cream); }
+  .hero-img-wrap {
+    position: relative; animation: fadeLeft 1s .4s both;
+  }
+  .hero-img {
+    width: 100%; height: 85vh; object-fit: cover;
+    border-radius: 2px; display: block;
+  }
+  .hero-badge {
+    position: absolute; bottom: 2rem; left: -2.5rem;
+    background: var(--white); padding: 1rem 1.4rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,.12);
+    animation: fadeUp 1s .9s both;
+  }
+  .hero-badge .num { font-family: 'Cormorant Garamond',serif; font-size: 2.4rem; font-weight:600; color: var(--amber); line-height:1; }
+  .hero-badge .label { font-size: .72rem; letter-spacing:.06em; text-transform:uppercase; color: var(--text-muted); margin-top:.2rem; }
+  .hero-stats {
+    position: absolute; top: 2rem; right: -1rem;
+    background: var(--dark); color: var(--cream); padding: 1rem 1.4rem;
+    text-align: center; animation: fadeUp 1s 1.1s both;
+  }
+  .hero-stats .num { font-family: 'Cormorant Garamond',serif; font-size: 2rem; font-weight:600; color: var(--amber); }
+  .hero-stats .label { font-size: .7rem; letter-spacing:.06em; text-transform:uppercase; opacity:.7; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeLeft { from{opacity:0;transform:translateX(40px)} to{opacity:1;transform:translateX(0)} }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    overflow: hidden; background: var(--dark); padding: 1rem 0;
+    position: relative;
+  }
+  .ticker {
+    display: flex; width: max-content;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-item {
+    white-space: nowrap; padding: 0 2.5rem;
+    font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--sand); display: flex; align-items: center; gap: 1.5rem;
+  }
+  .ticker-item::after { content: '✦'; color: var(--amber); }
+  @keyframes ticker { to{transform:translateX(-50%)} }
+
+  /* ── SECTION BASE ── */
+  section { padding: 7rem 4rem; }
+  .section-label {
+    font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: .7rem;
+  }
+  .section-label::before { content:''; width:1.5rem; height:1px; background:var(--amber); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.6rem); font-weight: 400;
+    line-height: 1.1; letter-spacing: -.02em;
+  }
+
+  /* ── MENU SECTION ── */
+  #menu-section { background: var(--white); }
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 1.5rem; margin-top: 3.5rem;
+  }
+  .menu-card {
+    position: relative; overflow: hidden; cursor: none;
+    transition: transform .4s;
+  }
+  .menu-card:hover { transform: translateY(-8px); }
+  .menu-card img {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block;
+    transition: transform .6s;
+  }
+  .menu-card:hover img { transform: scale(1.06); }
+  .menu-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,18,8,.85) 0%, transparent 55%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 1.8rem;
+  }
+  .menu-card-tag {
+    font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: .4rem;
+  }
+  .menu-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; color: var(--cream); font-weight: 400;
+  }
+  .menu-card-arrow {
+    width: 36px; height: 36px; border: 1px solid rgba(245,239,224,.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cream); margin-top: .8rem;
+    transition: background .3s, border-color .3s;
+  }
+  .menu-card:hover .menu-card-arrow { background: var(--amber); border-color: var(--amber); }
+
+  /* ── STORY ── */
+  #story { padding: 7rem 4rem; }
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .story-img-wrap { position: relative; }
+  .story-img { width: 100%; height: 70vh; object-fit: cover; display: block; }
+  .story-img-accent {
+    position: absolute; bottom: -2rem; right: -2rem;
+    width: 160px; height: 160px;
+    background: var(--amber); display: flex; align-items: center;
+    justify-content: center; flex-direction: column;
+  }
+  .story-img-accent .num { font-family:'Cormorant Garamond',serif; font-size:2.8rem; color:var(--dark); line-height:1; }
+  .story-img-accent .lbl { font-size:.65rem; letter-spacing:.1em; text-transform:uppercase; color:var(--dark); opacity:.7; text-align:center; }
+  .story-tags {
+    display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem;
+  }
+  .story-tag {
+    border: 1px solid var(--sand); padding: .4rem .9rem;
+    font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .story-quote {
+    margin-top: 2.4rem; padding-left: 1.5rem;
+    border-left: 2px solid var(--amber);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-style: italic; color: var(--text-muted); line-height: 1.7;
+  }
+  .story-owner { margin-top: 1rem; font-size: .82rem; letter-spacing:.04em; color:var(--dark); }
+
+  /* ── BOOKING ── */
+  #booking {
+    background: var(--dark); color: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .booking-img { width: 100%; height: 65vh; object-fit: cover; display: block; }
+  .booking-form .section-label { color: var(--amber); }
+  .booking-form .section-title { color: var(--cream); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .form-group { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+  .form-group label { font-size: .7rem; letter-spacing:.1em; text-transform:uppercase; color: var(--sand); }
+  .form-group input, .form-group select {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    padding: .85rem 1rem; color: var(--cream); font-family:'DM Sans',sans-serif;
+    font-size: .9rem; outline: none; transition: border-color .3s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--amber); }
+  .form-group select option { background: var(--dark); }
+  .btn-book {
+    background: var(--amber); color: var(--dark); border: none;
+    padding: 1rem 2.4rem; font-family:'DM Sans',sans-serif;
+    font-size: .82rem; letter-spacing: .08em; text-transform: uppercase;
+    cursor: none; margin-top: .5rem; transition: opacity .3s;
+  }
+  .btn-book:hover { opacity: .85; }
+
+  /* ── OCCASIONS ── */
+  #occasions { background: var(--cream); }
+  .occasions-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+  .occasion-card {
+    background: var(--white); padding: 2.5rem 2rem;
+    border: 1px solid var(--sand); transition: border-color .3s, transform .3s;
+    cursor: none;
+  }
+  .occasion-card:hover { border-color: var(--amber); transform: translateY(-4px); }
+  .occasion-icon { font-size: 2.4rem; margin-bottom: 1rem; }
+  .occasion-title { font-family:'Cormorant Garamond',serif; font-size:1.4rem; margin-bottom:.7rem; }
+  .occasion-desc { font-size:.85rem; color:var(--text-muted); line-height:1.7; }
+
+  /* ── FOOD MOOD ── */
+  #mood { background: var(--olive); padding: 5rem 4rem; text-align: center; overflow: hidden; }
+  #mood .section-title { color: var(--cream); }
+  #mood .section-label { justify-content: center; color: var(--sand); }
+  #mood .section-label::before { background: var(--sand); }
+  .mood-img-track {
+    display: flex; gap: 1.5rem; margin-top: 3rem;
+    animation: slide 25s linear infinite;
+    width: max-content;
+  }
+  .mood-img-track img {
+    width: 280px; height: 320px; object-fit: cover; flex-shrink: 0;
+  }
+  @keyframes slide { to{transform:translateX(-50%)} }
+  .mood-desc { color: rgba(245,239,224,.7); font-size:.95rem; max-width:500px; margin: .8rem auto 2rem; line-height:1.7; }
+  .btn-menu-link {
+    display: inline-block; border: 1px solid var(--cream); color: var(--cream);
+    padding: .9rem 2.2rem; text-decoration:none; font-size:.82rem;
+    letter-spacing:.08em; text-transform:uppercase; transition:background .3s, color .3s;
+  }
+  .btn-menu-link:hover { background: var(--cream); color: var(--dark); }
+
+  /* ── REVIEWS ── */
+  #reviews { background: var(--white); }
+  .reviews-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+  .rating-summary { text-align: right; }
+  .rating-num { font-family:'Cormorant Garamond',serif; font-size:4rem; line-height:1; color:var(--amber); }
+  .stars { color: var(--amber); font-size: 1rem; }
+  .rating-label { font-size:.72rem; color:var(--text-muted); letter-spacing:.06em; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .review-card { background: var(--cream); padding: 2rem; border: 1px solid var(--sand); }
+  .review-stars { color: var(--amber); font-size:.85rem; margin-bottom:.8rem; }
+  .review-text { font-size:.9rem; color:var(--text-muted); line-height:1.75; font-style:italic; margin-bottom:1.2rem; }
+  .review-author { display:flex; align-items:center; gap:.8rem; }
+  .review-avatar {
+    width:40px; height:40px; border-radius:50%;
+    background:var(--amber); display:flex; align-items:center; justify-content:center;
+    font-size:.9rem; color:var(--dark); font-weight:600;
+  }
+  .review-name { font-size:.82rem; font-weight:500; }
+  .review-platform { font-size:.68rem; color:var(--text-muted); letter-spacing:.04em; }
+  .review-links { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; }
+  .platform-btn {
+    display: flex; align-items: center; gap: .5rem;
+    padding: .7rem 1.5rem; border: 1px solid var(--sand);
+    text-decoration: none; font-size: .8rem; letter-spacing:.04em;
+    color: var(--dark); transition: all .3s;
+  }
+  .platform-btn:hover { background: var(--dark); color: var(--cream); border-color: var(--dark); }
+  .platform-btn.zomato { border-color: #E23744; color: #E23744; }
+  .platform-btn.zomato:hover { background: #E23744; color: var(--white); }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--cream); overflow: hidden; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1.3fr;
+    grid-template-rows: 260px 260px;
+    gap: 8px; margin-top: 3rem;
+  }
+  .gallery-grid img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s; }
+  .gallery-grid .g1 { grid-row: 1 / 3; }
+  .gallery-grid .g4 { grid-row: 1 / 3; }
+  .gallery-wrap { overflow:hidden; }
+  .gallery-wrap:hover img { transform: scale(1.06); }
+
+  /* ── MAP ── */
+  #map-section { background: var(--white); padding: 7rem 4rem; }
+  .map-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start; margin-top: 3rem; }
+  .map-info h3 { font-family:'Cormorant Garamond',serif; font-size:1.6rem; margin-bottom:1.5rem; }
+  .info-row { display:flex; align-items:flex-start; gap:.8rem; margin-bottom:1.2rem; }
+  .info-icon { font-size:1.1rem; margin-top:.1rem; flex-shrink:0; }
+  .info-text { font-size:.88rem; line-height:1.7; color:var(--text-muted); }
+  .info-text a { color:var(--amber); text-decoration:none; }
+  .info-text a:hover { text-decoration:underline; }
+  .hours-grid { display:grid; grid-template-columns:1fr 1fr; gap:.4rem .8rem; margin-top:.5rem; }
+  .hours-day { font-size:.78rem; color:var(--dark); font-weight:500; }
+  .hours-time { font-size:.78rem; color:var(--text-muted); }
+  .map-embed { width:100%; height:420px; border:0; filter:saturate(.8) contrast(.95); }
+
+  /* ── CONTACT LINKS ── */
+  #contact-section { background: var(--dark); padding: 7rem 4rem; }
+  #contact-section .section-label { color: var(--sand); }
+  #contact-section .section-label::before { background: var(--sand); }
+  #contact-section .section-title { color: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-top: 3rem; }
+  .contact-card {
+    border: 1px solid rgba(255,255,255,.1); padding: 2rem 1.5rem;
+    text-decoration: none; color: var(--cream); transition: border-color .3s, background .3s;
+    display: block; cursor: none;
+  }
+  .contact-card:hover { border-color: var(--amber); background: rgba(201,136,42,.06); }
+  .contact-card-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .contact-card-label { font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--sand); margin-bottom:.4rem; }
+  .contact-card-value { font-family:'Cormorant Garamond',serif; font-size:1.1rem; }
+
+  /* ── SOCIAL ── */
+  #social { background: var(--olive); padding: 5rem 4rem; text-align:center; }
+  .social-title { font-family:'Cormorant Garamond',serif; font-size:clamp(1.8rem,3vw,2.8rem); color:var(--cream); margin-bottom:.5rem; }
+  .social-handle { font-size:.82rem; letter-spacing:.08em; color:var(--sand); margin-bottom:2rem; }
+  .social-links { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+  .social-btn {
+    display:flex; align-items:center; gap:.5rem;
+    padding:.8rem 1.8rem; border:1px solid rgba(245,239,224,.3);
+    color:var(--cream); text-decoration:none; font-size:.8rem; letter-spacing:.06em;
+    text-transform:uppercase; transition:all .3s;
+  }
+  .social-btn:hover { background:var(--cream); color:var(--dark); border-color:var(--cream); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); color: var(--cream);
+    padding: 4rem 4rem 2rem; border-top: 1px solid rgba(255,255,255,.06);
+  }
+  .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+  .footer-brand { font-family:'Cormorant Garamond',serif; font-size:2rem; margin-bottom:.8rem; }
+  .footer-brand span { color:var(--amber); }
+  .footer-tagline { font-size:.85rem; color:rgba(245,239,224,.5); line-height:1.7; max-width:260px; }
+  .footer-col h4 { font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--sand); margin-bottom:1.2rem; }
+  .footer-col ul { list-style:none; }
+  .footer-col ul li { margin-bottom:.7rem; }
+  .footer-col ul li a { color:rgba(245,239,224,.6); text-decoration:none; font-size:.85rem; transition:color .3s; }
+  .footer-col ul li a:hover { color:var(--amber); }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,.08); padding-top:1.5rem; display:flex; justify-content:space-between; align-items:center; }
+  .footer-copy { font-size:.75rem; color:rgba(245,239,224,.35); }
+  .footer-social { display:flex; gap:1rem; }
+  .footer-social a { color:rgba(245,239,224,.4); font-size:.75rem; letter-spacing:.06em; text-decoration:none; text-transform:uppercase; transition:color .3s; }
+  .footer-social a:hover { color:var(--amber); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity:0; transform:translateY(28px); transition:opacity .75s ease,transform .75s ease; }
+  .reveal.visible { opacity:1; transform:none; }
+  .reveal-d1 { transition-delay:.1s; }
+  .reveal-d2 { transition-delay:.2s; }
+  .reveal-d3 { transition-delay:.3s; }
+
+  /* ── MENU MODAL ── */
+  #menu-modal {
+    position:fixed; inset:0; background:rgba(26,18,8,.92);
+    z-index:500; display:flex; align-items:center; justify-content:center;
+    opacity:0; visibility:hidden; transition:opacity .4s, visibility .4s;
+    padding:2rem;
+  }
+  #menu-modal.open { opacity:1; visibility:visible; }
+  .modal-inner {
+    background:var(--cream); max-width:800px; width:100%;
+    max-height:80vh; overflow-y:auto; padding:3rem;
+  }
+  .modal-close {
+    float:right; background:none; border:none; font-size:1.5rem;
+    cursor:none; color:var(--dark);
+  }
+  .modal-title { font-family:'Cormorant Garamond',serif; font-size:2rem; margin-bottom:2rem; }
+  .menu-category { margin-bottom:2rem; }
+  .menu-cat-title { font-family:'Cormorant Garamond',serif; font-size:1.3rem; color:var(--amber); border-bottom:1px solid var(--sand); padding-bottom:.5rem; margin-bottom:1rem; }
+  .menu-item { display:flex; justify-content:space-between; padding:.5rem 0; border-bottom:1px solid rgba(0,0,0,.06); }
+  .menu-item-name { font-size:.9rem; font-weight:500; }
+  .menu-item-desc { font-size:.78rem; color:var(--text-muted); margin-top:.2rem; }
+  .menu-item-price { font-size:.9rem; color:var(--rust); font-weight:600; white-space:nowrap; margin-left:1rem; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:900px){
+    nav { padding:1.2rem 1.8rem; }
+    .nav-links,.nav-cta { display:none; }
+    #hero { grid-template-columns:1fr; padding:6rem 1.8rem 3rem; gap:2rem; }
+    .hero-img { height:55vw; }
+    .hero-badge { left:0; }
+    section { padding:5rem 1.8rem; }
+    .menu-grid,.occasions-grid,.reviews-grid,.contact-grid { grid-template-columns:1fr; }
+    .story-grid,.booking,.map-grid,.footer-top { grid-template-columns:1fr; gap:2rem; }
+    .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+    .gallery-grid .g1,.gallery-grid .g4 { grid-row:auto; }
+    #booking { padding:5rem 1.8rem; }
+    .form-row { grid-template-columns:1fr; }
+    .reviews-header { flex-direction:column; align-items:flex-start; gap:1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-text">Zoo Cafe</div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Zoo <span>Cafe</span></a>
+  <ul class="nav-links">
+    <li><a href="#story">About</a></li>
+    <li><a href="#menu-section">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#map-section">Visit</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Reserve a Table</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-content">
+    <div class="hero-since">Est. 2018 · Chennai's Wild Retreat</div>
+    <h1 class="hero-title">Where the <em>Wild</em><br>Meets the Brew</h1>
+    <p class="hero-desc">Step into a jungle of flavours. Zoo Cafe blends bold Indian spices, artisan coffee, and a lush jungle ambience in the heart of Chennai, Anna Nagar.</p>
+    <div class="hero-btns">
+      <a href="#menu-section" class="btn-primary">Explore Menu</a>
+      <a href="#booking" class="btn-outline">Book a Table</a>
+    </div>
+  </div>
+  <div class="hero-img-wrap">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="Zoo Cafe Chennai building and entrance">
+    <div class="hero-badge">
+      <div class="num">4.7★</div>
+      <div class="label">Zomato Rating</div>
+    </div>
+    <div class="hero-stats">
+      <div class="num">200+</div>
+      <div class="label">Daily Guests</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker">
+    <span class="ticker-item">Wild Brews</span>
+    <span class="ticker-item">Jungle Ambience</span>
+    <span class="ticker-item">Tamil Flavours</span>
+    <span class="ticker-item">Artisan Coffee</span>
+    <span class="ticker-item">Exotic Mocktails</span>
+    <span class="ticker-item">Zoo Cafe Chennai</span>
+    <span class="ticker-item">Anna Nagar</span>
+    <span class="ticker-item">Garden Seating</span>
+    <span class="ticker-item">Wild Brews</span>
+    <span class="ticker-item">Jungle Ambience</span>
+    <span class="ticker-item">Tamil Flavours</span>
+    <span class="ticker-item">Artisan Coffee</span>
+    <span class="ticker-item">Exotic Mocktails</span>
+    <span class="ticker-item">Zoo Cafe Chennai</span>
+    <span class="ticker-item">Anna Nagar</span>
+    <span class="ticker-item">Garden Seating</span>
+  </div>
+</div>
+
+<!-- MENU SECTION -->
+<section id="menu-section">
+  <div class="section-label reveal">Our Menu</div>
+  <h2 class="section-title reveal reveal-d1">Explore Our<br>Wild Menu</h2>
+  <div class="menu-grid">
+    <div class="menu-card reveal reveal-d1" onclick="openModal()">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="Beverages at Zoo Cafe">
+      <div class="menu-card-overlay">
+        <div class="menu-card-tag">Hot & Cold</div>
+        <div class="menu-card-title">Artisan Beverages</div>
+        <div class="menu-card-arrow">→</div>
+      </div>
+    </div>
+    <div class="menu-card reveal reveal-d2" onclick="openModal()">
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="Food at Zoo Cafe">
+      <div class="menu-card-overlay">
+        <div class="menu-card-tag">Mains</div>
+        <div class="menu-card-title">Café Mains</div>
+        <div class="menu-card-arrow">→</div>
+      </div>
+    </div>
+    <div class="menu-card reveal reveal-d3" onclick="openModal()">
+      <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80" alt="Desserts at Zoo Cafe">
+      <div class="menu-card-overlay">
+        <div class="menu-card-tag">Sweet Ends</div>
+        <div class="menu-card-title">Desserts</div>
+        <div class="menu-card-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="story-grid">
+    <div class="story-img-wrap reveal">
+      <img class="story-img" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Zoo Cafe interior ambience">
+      <div class="story-img-accent">
+        <div class="num">6+</div>
+        <div class="lbl">Years of<br>Wild Flavor</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label reveal">Our Story</div>
+      <h2 class="section-title reveal reveal-d1">A Jungle Born<br>from Passion</h2>
+      <p class="reveal reveal-d2" style="margin-top:1.4rem;font-size:.95rem;color:var(--text-muted);line-height:1.8;">Zoo Cafe was born in 2018 with a simple dream — to build a space where Chennai's food lovers could escape the city rush and dive into a world of bold flavours, lush greenery, and warm hospitality. Every corner tells a story of wildlife-inspired art, every dish carries the soul of Tamil Nadu.</p>
+      <blockquote class="story-quote reveal reveal-d2">
+        "We didn't just open a café — we created a wild sanctuary for the senses."
+      </blockquote>
+      <div class="story-owner reveal reveal-d3">— Arjun Krishnamurthy, Founder & Head Chef</div>
+      <div class="story-tags reveal reveal-d3">
+        <span class="story-tag">Filter Coffee</span>
+        <span class="story-tag">Jungle Décor</span>
+        <span class="story-tag">Indian Fusion</span>
+        <span class="story-tag">Garden Seating</span>
+        <span class="story-tag">Pet Friendly</span>
+        <span class="story-tag">Live Music Weekends</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-img-wrap">
+    <img class="booking-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Zoo Cafe fine dining table">
+  </div>
+  <div class="booking-form">
+    <div class="section-label">Reservations</div>
+    <h2 class="section-title">Book Your<br>Wild Table</h2>
+    <p style="margin-top:1rem;font-size:.88rem;color:rgba(245,239,224,.55);line-height:1.7;">Easy reservations. Warm Tamil hospitality awaits you in the heart of Chennai.</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name *</label>
+        <input type="text" placeholder="Priya Sharma">
+      </div>
+      <div class="form-group">
+        <label>Phone Number *</label>
+        <input type="tel" placeholder="+91 98765 43210">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Date *</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Time *</label>
+        <input type="time">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Number of Guests</label>
+      <select>
+        <option>1 Guest</option>
+        <option>2 Guests</option>
+        <option>3–4 Guests</option>
+        <option>5–8 Guests</option>
+        <option>Large Group (9+)</option>
+      </select>
+    </div>
+    <button class="btn-book" onclick="alert('Reservation confirmed! We'll call to confirm. 🐾')">Reserve My Table</button>
+  </div>
+</section>
+
+<!-- OCCASIONS -->
+<section id="occasions">
+  <div class="section-label reveal">We Host</div>
+  <h2 class="section-title reveal reveal-d1">We Can Help You<br>Celebrate</h2>
+  <div class="occasions-grid">
+    <div class="occasion-card reveal reveal-d1">
+      <div class="occasion-icon">💍</div>
+      <div class="occasion-title">Anniversaries</div>
+      <p class="occasion-desc">Celebrate love in our lush jungle setting. Candlelit tables, curated menus, and warm Zoo Cafe magic await you.</p>
+    </div>
+    <div class="occasion-card reveal reveal-d2">
+      <div class="occasion-icon">🎉</div>
+      <div class="occasion-title">Birthdays</div>
+      <p class="occasion-desc">Make your birthday wild! We offer custom cakes, décor packages, and group dining that your crew will rave about.</p>
+    </div>
+    <div class="occasion-card reveal reveal-d3">
+      <div class="occasion-icon">💼</div>
+      <div class="occasion-title">Corporate Events</div>
+      <p class="occasion-desc">From team lunches to client meetings, our private dining room and jungle boardroom set the perfect tone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOD MOOD -->
+<section id="mood">
+  <div class="section-label">What's Your Craving?</div>
+  <h2 class="section-title" style="color:var(--cream)">What Are You<br>in the Mood For?</h2>
+  <p class="mood-desc">Whether it's a smoky filter kaapi, a zesty Chennai chaat platter, or a dreamy mango cheesecake — we've got every craving covered.</p>
+  <a href="#" class="btn-menu-link" onclick="openModal();return false;">View Our Full Menu</a>
+  <div style="overflow:hidden;margin-top:3rem;">
+    <div class="mood-img-track">
+      <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?w=400&q=75" alt="Coffee">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=75" alt="Pizza">
+      <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&q=75" alt="Pancakes">
+      <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400&q=75" alt="Breakfast">
+      <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=400&q=75" alt="Dessert">
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=75" alt="Burger">
+      <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?w=400&q=75" alt="Coffee">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=75" alt="Pizza">
+      <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&q=75" alt="Pancakes">
+      <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400&q=75" alt="Breakfast">
+      <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=400&q=75" alt="Dessert">
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=75" alt="Burger">
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header">
+    <div>
+      <div class="section-label reveal">Guest Reviews</div>
+      <h2 class="section-title reveal reveal-d1">What Our Guests<br>Are Saying</h2>
+    </div>
+    <div class="rating-summary reveal">
+      <div class="rating-num">4.7</div>
+      <div class="stars">★★★★★</div>
+      <div class="rating-label">Based on 1,240+ Reviews</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal reveal-d1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The jungle ambience is absolutely unreal! Felt like dining in a rainforest. The mango lassi and avocado toast were divine. Will definitely return!"</p>
+      <div class="review-author">
+        <div class="review-avatar">P</div>
+        <div>
+          <div class="review-name">Priya Nair</div>
+          <div class="review-platform">Google Reviews · Chennai</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-d2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Best filter coffee in Anna Nagar, no contest. The garden seating area is gorgeous. Came for a date night and it was absolutely perfect. 10/10!"</p>
+      <div class="review-author">
+        <div class="review-avatar">K</div>
+        <div>
+          <div class="review-name">Karthik Subramanian</div>
+          <div class="review-platform">Zomato · Chennai Foodie</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-d3">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"The food presentation is Instagram-worthy! Tried the Zoo Special Chai and the nutella waffle — both exceptional. Service was friendly and prompt too."</p>
+      <div class="review-author">
+        <div class="review-avatar">M</div>
+        <div>
+          <div class="review-name">Meenakshi Rajan</div>
+          <div class="review-platform">Swiggy Dineout · Anna Nagar</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-d1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Took my team here for a team lunch — the private room was spacious and the food spread was incredible. Everyone was blown away by the décor and flavors!"</p>
+      <div class="review-author">
+        <div class="review-avatar">R</div>
+        <div>
+          <div class="review-name">Rahul Venkatesh</div>
+          <div class="review-platform">Google Reviews</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-d2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"My daughter's birthday here was magical! The staff went above and beyond. Custom birthday cake, balloon décor, everything was arranged beautifully. Highly recommended!"</p>
+      <div class="review-author">
+        <div class="review-avatar">D</div>
+        <div>
+          <div class="review-name">Deepa Krishnan</div>
+          <div class="review-platform">Zomato · Platinum Member</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-d3">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"A hidden gem in Chennai! The fusion menu is creative without being overwhelming. The cold brew and mushroom pasta are must-tries. Pet-friendly policy is a great bonus!"</p>
+      <div class="review-author">
+        <div class="review-avatar">S</div>
+        <div>
+          <div class="review-name">Santhosh Kumar</div>
+          <div class="review-platform">TripAdvisor · Chennai</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="review-links reveal" style="margin-top:2.5rem;">
+    <a href="https://zomato.com" target="_blank" class="platform-btn zomato">🍽 View on Zomato</a>
+    <a href="https://maps.google.com" target="_blank" class="platform-btn">📍 Google Reviews</a>
+    <a href="https://tripadvisor.com" target="_blank" class="platform-btn">✈ TripAdvisor</a>
+    <a href="https://swiggy.com" target="_blank" class="platform-btn">🛵 Order on Swiggy</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-label reveal">Gallery</div>
+  <h2 class="section-title reveal reveal-d1">A Glimpse Into<br>the Wild</h2>
+  <div class="gallery-grid">
+    <div class="gallery-wrap g1 reveal">
+      <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&q=80" alt="Zoo Cafe building exterior">
+    </div>
+    <div class="gallery-wrap reveal reveal-d1">
+      <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=500&q=80" alt="Zoo Cafe ambience">
+    </div>
+    <div class="gallery-wrap reveal reveal-d2">
+      <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=500&q=80" alt="Coffee at Zoo Cafe">
+    </div>
+    <div class="gallery-wrap g4 reveal reveal-d3">
+      <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=80" alt="Food plating at Zoo Cafe">
+    </div>
+    <div class="gallery-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=500&q=80" alt="Zoo Cafe interior seating">
+    </div>
+    <div class="gallery-wrap reveal reveal-d1">
+      <img src="https://images.unsplash.com/photo-1481833761820-0509d3217039?w=500&q=80" alt="Desserts at Zoo Cafe">
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="map-section">
+  <div class="section-label reveal">Find Us</div>
+  <h2 class="section-title reveal reveal-d1">Visit Zoo Cafe<br>Chennai</h2>
+  <div class="map-grid">
+    <div class="map-info reveal">
+      <h3>We're waiting for you 🐾</h3>
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div class="info-text">No. 42, 4th Avenue, Anna Nagar West,<br>Chennai, Tamil Nadu – 600 040</div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📞</div>
+        <div class="info-text"><a href="tel:+914423456789">+91 44 2345 6789</a><br><a href="tel:+919876543210">+91 98765 43210 (WhatsApp)</a></div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">✉️</div>
+        <div class="info-text"><a href="mailto:hello@zoocafe.in">hello@zoocafe.in</a></div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🕐</div>
+        <div class="info-text">
+          <div class="hours-grid">
+            <span class="hours-day">Mon – Thu</span><span class="hours-time">9 AM – 10 PM</span>
+            <span class="hours-day">Fri – Sat</span><span class="hours-time">9 AM – 11:30 PM</span>
+            <span class="hours-day">Sunday</span><span class="hours-time">10 AM – 11 PM</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem;">
+        <a href="https://maps.google.com/?q=Zoo+Cafe+Anna+Nagar+Chennai" target="_blank" class="btn-primary" style="display:inline-block;margin-right:.8rem;margin-top:.5rem;">Get Directions</a>
+        <a href="https://zomato.com" target="_blank" class="btn-outline" style="display:inline-block;margin-top:.5rem;">Order on Zomato</a>
+      </div>
+    </div>
+    <div class="reveal reveal-d2">
+      <iframe
+        class="map-embed"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.0738066254537!2d80.20886981482267!3d13.085899190789086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5265ef5b2a5e37%3A0x3ecbffea9c7e9f3a!2sAnna%20Nagar%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1685000000000"
+        allowfullscreen="" loading="lazy"
+        title="Zoo Cafe Location - Anna Nagar, Chennai">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT LINKS -->
+<section id="contact-section">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title" style="color:var(--cream)">Connect With<br>Zoo Cafe</h2>
+  <div class="contact-grid">
+    <a href="tel:+914423456789" class="contact-card reveal">
+      <div class="contact-card-icon">📞</div>
+      <div class="contact-card-label">Call Us</div>
+      <div class="contact-card-value">+91 44 2345 6789</div>
+    </a>
+    <a href="https://wa.me/919876543210" target="_blank" class="contact-card reveal reveal-d1">
+      <div class="contact-card-icon">💬</div>
+      <div class="contact-card-label">WhatsApp</div>
+      <div class="contact-card-value">Chat With Us</div>
+    </a>
+    <a href="https://zomato.com" target="_blank" class="contact-card reveal reveal-d2">
+      <div class="contact-card-icon">🍽</div>
+      <div class="contact-card-label">Zomato</div>
+      <div class="contact-card-value">Order & Reserve</div>
+    </a>
+    <a href="mailto:hello@zoocafe.in" class="contact-card reveal reveal-d3">
+      <div class="contact-card-icon">✉️</div>
+      <div class="contact-card-label">Email</div>
+      <div class="contact-card-value">hello@zoocafe.in</div>
+    </a>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section id="social">
+  <h2 class="social-title">Follow the Wild Life</h2>
+  <p class="social-handle">@zoocafechennai</p>
+  <div class="social-links">
+    <a href="https://instagram.com/zoocafechennai" target="_blank" class="social-btn">📸 Instagram</a>
+    <a href="https://facebook.com/zoocafechennai" target="_blank" class="social-btn">👥 Facebook</a>
+    <a href="https://twitter.com/zoocafechennai" target="_blank" class="social-btn">🐦 Twitter / X</a>
+    <a href="https://youtube.com/@zoocafechennai" target="_blank" class="social-btn">▶ YouTube</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Zoo <span>Cafe</span></div>
+      <p class="footer-tagline">Chennai's wildest café experience. Bold flavours, jungle ambience, and warm Tamil hospitality since 2018.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#story">About Us</a></li>
+        <li><a href="#menu-section" onclick="openModal();return false;">Our Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#booking">Book a Table</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Order Online</h4>
+      <ul>
+        <li><a href="https://zomato.com" target="_blank">Zomato</a></li>
+        <li><a href="https://swiggy.com" target="_blank">Swiggy</a></li>
+        <li><a href="https://www.magicpin.in" target="_blank">Magicpin</a></li>
+        <li><a href="https://dineout.co.in" target="_blank">Dineout</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+914423456789">+91 44 2345 6789</a></li>
+        <li><a href="mailto:hello@zoocafe.in">hello@zoocafe.in</a></li>
+        <li><a href="https://maps.google.com" target="_blank">Anna Nagar West,<br>Chennai – 600 040</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Zoo Cafe Chennai. All Rights Reserved.</span>
+    <div class="footer-social">
+      <a href="https://instagram.com" target="_blank">Instagram</a>
+      <a href="https://facebook.com" target="_blank">Facebook</a>
+      <a href="https://zomato.com" target="_blank">Zomato</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MENU MODAL -->
+<div id="menu-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-inner">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">Zoo Cafe Menu 🐾</div>
+
+    <div class="menu-category">
+      <div class="menu-cat-title">☕ Beverages</div>
+      <div class="menu-item"><div><div class="menu-item-name">Zoo Special Filter Kaapi</div><div class="menu-item-desc">Traditional South Indian brew, frothy & bold</div></div><div class="menu-item-price">₹89</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Wild Cold Brew</div><div class="menu-item-desc">12-hour steeped cold brew over ice</div></div><div class="menu-item-price">₹199</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Jungle Mango Smoothie</div><div class="menu-item-desc">Alphonso mango, coconut milk, honey</div></div><div class="menu-item-price">₹179</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Masala Chai Latte</div><div class="menu-item-desc">Signature spiced chai with steamed oat milk</div></div><div class="menu-item-price">₹129</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Matcha Mojito Mocktail</div><div class="menu-item-desc">Japanese matcha, mint, lime, soda</div></div><div class="menu-item-price">₹219</div></div>
+    </div>
+
+    <div class="menu-category">
+      <div class="menu-cat-title">🥗 Starters & Bites</div>
+      <div class="menu-item"><div><div class="menu-item-name">Chennai Chaat Platter</div><div class="menu-item-desc">Pani puri, bhel, and sev puri with tamarind</div></div><div class="menu-item-price">₹199</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Avocado Toast</div><div class="menu-item-desc">Multigrain toast, smashed avocado, poached egg, dukkah</div></div><div class="menu-item-price">₹249</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Paneer Tikka Skewers</div><div class="menu-item-desc">Marinated paneer, bell peppers, mint chutney</div></div><div class="menu-item-price">₹289</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Wild Mushroom Bruschetta</div><div class="menu-item-desc">Sourdough, sautéed mushrooms, truffle oil, parmesan</div></div><div class="menu-item-price">₹259</div></div>
+    </div>
+
+    <div class="menu-category">
+      <div class="menu-cat-title">🍽 Mains</div>
+      <div class="menu-item"><div><div class="menu-item-name">Zoo Jungle Burger</div><div class="menu-item-desc">Double smash patty, wild mushroom, aged cheddar</div></div><div class="menu-item-price">₹349</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Chettinad Pasta</div><div class="menu-item-desc">Penne tossed in fiery Chettinad masala cream sauce</div></div><div class="menu-item-price">₹319</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Grilled Chicken Platter</div><div class="menu-item-desc">Herb-marinated chicken, roasted veggies, garlic rice</div></div><div class="menu-item-price">₹399</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Veg Thali Jungle Box</div><div class="menu-item-desc">Seasonal veggies, dal, rice, roti, raita & pickle</div></div><div class="menu-item-price">₹299</div></div>
+    </div>
+
+    <div class="menu-category">
+      <div class="menu-cat-title">🍰 Desserts</div>
+      <div class="menu-item"><div><div class="menu-item-name">Mango Cheesecake</div><div class="menu-item-desc">New York style, Alphonso mango glaze, pistachio crumble</div></div><div class="menu-item-price">₹229</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Nutella Belgian Waffle</div><div class="menu-item-desc">Crispy waffle, Nutella, fresh strawberries, vanilla ice cream</div></div><div class="menu-item-price">₹249</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Gulab Jamun Sundae</div><div class="menu-item-desc">Hot gulab jamun, vanilla bean ice cream, rabri drizzle</div></div><div class="menu-item-price">₹199</div></div>
+    </div>
+    <p style="font-size:.75rem;color:var(--text-muted);margin-top:.5rem;">All prices are exclusive of GST (5%). Menu subject to seasonal changes.</p>
+  </div>
+</div>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx+'px'; cursor.style.top = my+'px'; });
+  (function animRing(){
+    rx += (mx-rx)*.12; ry += (my-ry)*.12;
+    ring.style.left = rx+'px'; ring.style.top = ry+'px';
+    requestAnimationFrame(animRing);
+  })();
+  document.querySelectorAll('a,button,.menu-card,.contact-card,.occasion-card,.gallery-wrap').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  });
+
+  // Preloader
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('preloader').classList.add('gone'), 1400);
+  });
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Menu Modal
+  function openModal(){ document.getElementById('menu-modal').classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeModal(){ document.getElementById('menu-modal').classList.remove('open'); document.body.style.overflow=''; }
+  document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+</script>
+</body>
+</html>
